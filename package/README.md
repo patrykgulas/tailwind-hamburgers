@@ -1,46 +1,55 @@
 # Tailwind Hamburgers
 
-Zero-dependency, hamburger menus built with Tailwind CSS.
+Zero-dependency, animated hamburger menus for Tailwind CSS v4.
 
 ## Demo
 
 You can check out the demo [here](https://patrykgulas.com/hamburgers).
 
+## Requirements
+
+Tailwind CSS v4 or later. Still on Tailwind CSS v3? Use version 1 (`npm install tailwind-hamburgers@1`), which is configured in `tailwind.config.js`.
+
 ## Usage
 
-1. Install a plugin
+1. Add the plugin to your project's dependencies
 
 ```bash
-npm install tailwind-hamburgers --save
+npm install --save tailwind-hamburgers
 
-// or
+# or
+yarn add tailwind-hamburgers
 
-yarn add tailwind-hamburgers --save
+# or
+pnpm add tailwind-hamburgers
 ```
 
-2. Add a plugin to Tailwind
+2. Load it in your CSS, after importing Tailwind
 
-```js
-// tailwind.config.js
-module.exports = {
-  ...
-  plugins: [require('tailwind-hamburgers')],
-}
+```css
+/* app.css */
+@import "tailwindcss";
+@plugin "tailwind-hamburgers";
 ```
 
-3. Add an hamburger to a markup
+3. Add a hamburger to your markup
 
 ```html
-<div class="tham tham-e-squeeze tham-w-6">
-  <div class="tham-box">
-    <div class="tham-inner" />
-  </div>
-</div>
+<button class="tham tham-e-squeeze tham-w-6" aria-label="Menu">
+  <span class="tham-box">
+    <span class="tham-inner"></span>
+  </span>
+</button>
 ```
 
-4. Trigger class name for active state
+4. Toggle the `tham-active` class on the element with `tham` class name to animate it open and closed.
 
-Toggle `tham-active` class on the element with `tham` class name.
+```js
+const button = document.querySelector(".tham");
+button.addEventListener("click", () => button.classList.toggle("tham-active"));
+```
+
+Tailwind only generates the classes it finds in your source files. If you build class names dynamically, write them out in full or, on Tailwind v4.1 and later, list them with `@source inline("tham-e-squeeze tham-w-6")`.
 
 ## Customization
 

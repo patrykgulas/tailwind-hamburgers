@@ -4,6 +4,8 @@
 
 Redesign every effect with original animations and add four new ones.
 
+**Requires Tailwind CSS v4.** Load the plugin from your CSS with `@plugin "tailwind-hamburgers";` instead of the `plugins` array in `tailwind.config.js`. `tailwindcss >=4.0.0` is now a peer dependency. Projects on Tailwind CSS v3 should stay on version 1.
+
 - `squeeze`, `slider`, `spin`, `arrow` and `arrow-alt` keep their class names but animate differently. The middle bar now retracts instead of the top bar fading out.
 - `arrow-alt` now points right.
 - `arrow-turn` is removed.

@@ -2,33 +2,101 @@
 
 @config '../tailwind.config.js';
 
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* Slate design tokens (design/landing.pen, "A · Slate") */
+  --color-page: #0f172a;
+  --color-panel: #152238;
+  --color-panel-inset: #0f192d;
+  --color-code: #090f1e;
+  --color-footer: #0a1120;
+  --color-line: #29364c;
+  --color-chip: #29374e;
+  --color-soft: #a6b6ce;
+  --color-muted: #72849d;
+  --color-faint: #4e5f78;
+  --color-code-fg: #d4ddf1;
+  --color-lilac: #babdf9;
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
 */
 @layer base {
-
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-line, currentcolor);
   }
 }
 
 html {
-  @apply antialiased [font-feature-settings:'ss01'];
+  @apply antialiased scroll-smooth;
 }
 
 body {
-  @apply bg-slate-900;
+  @apply bg-page;
 }
 
-.token.tag {
-  @apply text-sky-300;
+/* Size slider in the customizer */
+.size-range {
+  --fill: 75%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.size-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    #7dd3fc var(--fill),
+    var(--color-line) var(--fill)
+  );
+}
+.size-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+.size-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: #7dd3fc;
+}
+.size-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  background: #7dd3fc;
+  border: 3px solid var(--color-panel);
+}
+.size-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #7dd3fc;
+  border: 3px solid var(--color-panel);
+}
+.size-range:focus-visible {
+  outline: none;
+}
+.size-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgb(125 211 252 / 0.4);
+}
+.size-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgb(125 211 252 / 0.4);
 }

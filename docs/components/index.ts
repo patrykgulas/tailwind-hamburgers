@@ -1,3 +1,5 @@
 export * from "./GithubLogo";
 export * from "./NPMLogo";
-export * from "./ComponentView";
+export * from "./Hero";
+export * from "./GettingStarted";
+export * from "./Footer";

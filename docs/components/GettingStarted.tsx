@@ -138,15 +138,9 @@ export const GettingStarted = () => (
     className="scroll-mt-8 bg-page px-6 py-16 lg:py-24"
   >
     <div className="mx-auto flex max-w-[1240px] flex-col gap-6 lg:gap-12">
-      <div className="flex flex-col gap-3">
-        <h2 className="font-display text-[28px] font-medium text-white lg:text-[35px]">
-          Getting started
-        </h2>
-        <p className="text-base text-soft lg:text-lg">
-          Three steps from install to an animated menu. Requires Tailwind CSS
-          v4. On v3? Use tailwind-hamburgers@1.
-        </p>
-      </div>
+      <h2 className="font-display text-[28px] font-medium text-white lg:text-[35px]">
+        Getting started
+      </h2>
 
       <ol className="flex flex-col">
         {steps.map((step, i) => (

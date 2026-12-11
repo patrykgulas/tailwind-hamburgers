@@ -36,6 +36,9 @@ module.exports = {
     'tham-e-spin',
     'tham-e-arrow',
     'tham-e-arrow-alt',
-    'tham-e-arrow-turn'
+    'tham-e-cross',
+    'tham-e-stagger',
+    'tham-e-scissors',
+    'tham-e-turn'
   ],
 };

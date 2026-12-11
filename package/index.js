@@ -2,15 +2,27 @@ const plugin = require("tailwindcss/plugin");
 const baseStyles = require("./base");
 const types = require("./types");
 const sizes = require("./sizes");
+const { speeds, withSpeed, toSpeed } = require("./speed");
+
+// Resolves a tham-w value to a CSS width:
+// - named sizes (tham-w-10) and plain numbers in brackets (tham-w-[13]) are
+//   Tailwind spacing units, 4px each;
+// - anything else in brackets (tham-w-[42px], tham-w-[2.5rem],
+//   tham-w-[var(--menu-size)]) is used as the width as-is.
+const toWidth = (value) => {
+  if (sizes[value]) return sizes[value];
+  if (/^\d+(\.\d+)?$/.test(value)) return `${Number(value) * 4}px`;
+  return value || null;
+};
 
 module.exports = plugin(function ({ addComponents, matchComponents }) {
-  addComponents(baseStyles());
+  addComponents(withSpeed(baseStyles()));
 
   matchComponents(
     {
       "tham-e": (value) => {
         if (!types[value]) return null;
-        return types[value](value); // The types functions typically wrap styles in the selector, but we need to verify how they return data.
+        return withSpeed(types[value]());
       },
     },
     {
@@ -23,37 +35,23 @@ module.exports = plugin(function ({ addComponents, matchComponents }) {
   matchComponents(
     {
       "tham-w": (value) => {
-        const sizeConfig = sizes[value];
-        if (!sizeConfig) return null;
-
-        return {
-          "--tham-w": sizeConfig.hamburgerWidth + "px",
-          "--tham-h-bar": sizeConfig.barHeight + "px",
-          "--tham-spacing": sizeConfig.spacing + "px",
-          width: sizeConfig.hamburgerWidth + "px",
-          height: (sizeConfig.barHeight * 3 + sizeConfig.spacing * 2) + "px",
-          ".tham-box": {
-            width: sizeConfig.hamburgerWidth + "px",
-            height: (sizeConfig.barHeight * 3 + sizeConfig.spacing * 2) + "px",
-          },
-          ".tham-inner": {
-            marginTop: (sizeConfig.barHeight / -2) + "px",
-            width: sizeConfig.hamburgerWidth + "px",
-            height: sizeConfig.barHeight + "px",
-            "&::before": {
-              width: sizeConfig.hamburgerWidth + "px",
-              height: sizeConfig.barHeight + "px",
-              top: ((sizeConfig.spacing + sizeConfig.barHeight) * -1) + "px",
-            },
-            "&::after": {
-              width: sizeConfig.hamburgerWidth + "px",
-              height: sizeConfig.barHeight + "px",
-              bottom: ((sizeConfig.spacing + sizeConfig.barHeight) * -1) + "px",
-            },
-          },
-        };
+        const width = toWidth(value);
+        if (!width) return null;
+        // Everything else is derived from --tham-w in base.js.
+        return { "--tham-w": width };
       },
     },
     { values: Object.keys(sizes).reduce((acc, key) => ({ ...acc, [key]: key }), {}) }
+  );
+
+  matchComponents(
+    {
+      "tham-speed": (value) => {
+        const speed = toSpeed(value);
+        if (!speed) return null;
+        return { "--tham-speed": speed };
+      },
+    },
+    { values: Object.keys(speeds).reduce((acc, key) => ({ ...acc, [key]: key }), {}) }
   );
 });

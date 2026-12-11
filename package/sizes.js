@@ -1,49 +1,16 @@
+// Named sizes: tham-w-{key} is the key in Tailwind spacing units (4px each),
+// so tham-w-10 is 40px wide. Bar thickness and the gap between bars are both
+// derived from the width (width / 8), see index.js.
 const sizes = {
-  4: {
-    hamburgerWidth: 16,
-    spacing: 2,
-    barHeight: 2,
-  },
-  5: {
-    hamburgerWidth: 20,
-    spacing: 2.5,
-    barHeight: 2.5,
-  },
-  6: {
-    hamburgerWidth: 24,
-    spacing: 3,
-    barHeight: 3,
-  },
-  7: {
-    hamburgerWidth: 28,
-    spacing: 3.5,
-    barHeight: 3.5,
-  },
-  8: {
-    hamburgerWidth: 32,
-    spacing: 4,
-    barHeight: 4,
-  },
-  9: {
-    hamburgerWidth: 36,
-    spacing: 4.5,
-    barHeight: 4.5,
-  },
-  10: {
-    hamburgerWidth: 40,
-    spacing: 5,
-    barHeight: 5,
-  },
-  11: {
-    hamburgerWidth: 44,
-    spacing: 5.5,
-    barHeight: 5.5,
-  },
-  12: {
-    hamburgerWidth: 48,
-    spacing: 6,
-    barHeight: 6,
-  },
+  4: "16px",
+  5: "20px",
+  6: "24px",
+  7: "28px",
+  8: "32px",
+  9: "36px",
+  10: "40px",
+  11: "44px",
+  12: "48px",
 };
 
 module.exports = sizes;

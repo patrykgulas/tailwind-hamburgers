@@ -1,7 +1,7 @@
 {
   "name": "tailwind-hamburgers",
   "description": "Animated hamburger menus for Tailwind CSS v4",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "main": "index.js",
   "peerDependencies": {
     "tailwindcss": ">=4.0.0"

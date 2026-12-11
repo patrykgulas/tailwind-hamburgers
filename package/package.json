@@ -1,8 +1,11 @@
 {
   "name": "tailwind-hamburgers",
-  "description": "Hamburger menus built with Tailwind CSS",
+  "description": "Animated hamburger menus for Tailwind CSS v4",
   "version": "1.4.0",
   "main": "index.js",
+  "peerDependencies": {
+    "tailwindcss": ">=4.0.0"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/patrykgulas/tailwind-hamburgers.git"
@@ -12,7 +15,9 @@
     "hamburger",
     "hamburgers",
     "tailwind",
-    "tailwindcss"
+    "tailwindcss",
+    "tailwindcss-v4",
+    "tailwindcss-plugin"
   ],
   "author": "Patryk Gulas",
   "license": "MIT",

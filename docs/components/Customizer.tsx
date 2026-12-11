@@ -10,7 +10,10 @@ export const effects = [
   { name: "Spin", value: "spin", className: "tham-e-spin" },
   { name: "Arrow", value: "arrow", className: "tham-e-arrow" },
   { name: "Arrow Alt", value: "arrow-alt", className: "tham-e-arrow-alt" },
-  { name: "Arrow Turn", value: "arrow-turn", className: "tham-e-arrow-turn" },
+  { name: "Cross", value: "cross", className: "tham-e-cross" },
+  { name: "Stagger", value: "stagger", className: "tham-e-stagger" },
+  { name: "Scissors", value: "scissors", className: "tham-e-scissors" },
+  { name: "Turn", value: "turn", className: "tham-e-turn" },
 ];
 
 const colors = [

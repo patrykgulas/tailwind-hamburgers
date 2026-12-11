@@ -1,37 +1,36 @@
-const styles = () => {
-  return {
-    "&.tham": {
+// The middle bar shrinks into its center and the whole icon makes a half turn
+// while the outer bars cross into an X.
+const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
+
+const styles = () => ({
+  "&.tham": {
+    ".tham-inner": {
+      transition: `transform 0.35s ${ease}, padding 0.15s 0.3s ease`,
+      "&::before": {
+        transition: "top 0.12s 0.3s ease, transform 0.2s 0.1s ease",
+      },
+      "&::after": {
+        transition: "bottom 0.12s 0.3s ease, transform 0.2s 0.1s ease",
+      },
+    },
+    "&.tham-active": {
       ".tham-inner": {
-        transitionDuration: "0.22s",
-        transitionTimingFunction: "cubic-bezier(0.55, 0.055, 0.675, 0.19)",
+        padding: "0 50%",
+        transform: "rotate(180deg)",
+        transition: `transform 0.4s 0.1s ${ease}, padding 0.15s ease`,
         "&::before": {
-          transition: "top 0.1s 0.25s ease-in, opacity 0.1s ease-in",
+          top: 0,
+          transform: "rotate(45deg)",
+          transition: "top 0.12s ease, transform 0.25s 0.12s ease",
         },
         "&::after": {
-          transition:
-            "bottom 0.1s 0.25s ease-in, transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19)",
-        },
-      },
-      "&.tham-active": {
-        ".tham-inner": {
-          transform: "rotate(225deg)",
-          transitionDelay: "0.12s",
-          transitionTimingFunction: "cubic-bezier(0.215, 0.61, 0.355, 1)",
-          "&::before": {
-            top: 0,
-            opacity: 0,
-            transition: "top 0.1s ease-out, opacity 0.1s 0.12s ease-out",
-          },
-          "&::after": {
-            bottom: 0,
-            transform: "rotate(-90deg)",
-            transition:
-              "bottom 0.1s ease-out, transform 0.22s 0.12s cubic-bezier(0.215, 0.61, 0.355, 1)",
-          },
+          bottom: 0,
+          transform: "rotate(-45deg)",
+          transition: "bottom 0.12s ease, transform 0.25s 0.12s ease",
         },
       },
     },
-  };
-};
+  },
+});
 
 module.exports = styles;

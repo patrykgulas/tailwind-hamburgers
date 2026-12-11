@@ -20,14 +20,14 @@ export const Footer = () => (
     <div className="mx-auto flex max-w-[1240px] flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
       <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
         <span>
-          Created by{" "}
+          Made by{" "}
           <a
             href="https://patrykgulas.com"
             target="_blank"
             rel="noreferrer"
             className="font-medium text-white hover:underline"
           >
-            @patrykgulas
+            Patryk Gulas
           </a>
         </span>
         <span aria-hidden="true">·</span>

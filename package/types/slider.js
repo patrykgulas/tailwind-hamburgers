@@ -1,32 +1,32 @@
-const styles = () => {
-  return {
-    "&.tham": {
+// The middle bar slides out to the right, then the outer bars cross.
+const styles = () => ({
+  "&.tham": {
+    ".tham-inner": {
+      transition: "padding 0.2s 0.15s ease",
+      "&::before": {
+        transition: "top 0.12s 0.12s ease, transform 0.18s ease",
+      },
+      "&::after": {
+        transition: "bottom 0.12s 0.12s ease, transform 0.18s ease",
+      },
+    },
+    "&.tham-active": {
       ".tham-inner": {
-        top: "calc(var(--tham-h-bar) / 2)",
+        paddingLeft: "100%",
+        transition: "padding 0.2s ease",
         "&::before": {
-          top: "calc(var(--tham-h-bar) + var(--tham-spacing))",
-          transitionProperty: "transform, opacity",
-          transitionTimingFunction: "ease",
-          transitionDuration: "0.15s",
+          top: 0,
+          transform: "rotate(45deg)",
+          transition: "top 0.12s 0.08s ease, transform 0.2s 0.2s ease-out",
         },
         "&::after": {
-          top: "calc(var(--tham-h-bar) * 2 + var(--tham-spacing) * 2)",
-        },
-      },
-      "&.tham-active": {
-        ".tham-inner": {
-          transform: `translate3d(0, calc(var(--tham-spacing) + var(--tham-h-bar)), 0) rotate(45deg)`,
-          "&::before": {
-            transform: `rotate(-45deg) translate3d(calc(var(--tham-w) / -7), calc(var(--tham-spacing) * -1), 0)`,
-            opacity: 0,
-          },
-          "&::after": {
-            transform: `translate3d(0, calc((var(--tham-spacing) + var(--tham-h-bar)) * -2), 0) rotate(-90deg)`,
-          },
+          bottom: 0,
+          transform: "rotate(-45deg)",
+          transition: "bottom 0.12s 0.08s ease, transform 0.2s 0.2s ease-out",
         },
       },
     },
-  };
-};
+  },
+});
 
 module.exports = styles;

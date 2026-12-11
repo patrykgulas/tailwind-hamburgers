@@ -25,9 +25,9 @@ const steps: Step[] = [
   {
     title: "Install the package",
     description:
-      "Add tailwind-hamburgers to your project from npm. It has no dependencies of its own.",
+      "Add tailwind-hamburgers to your project's dependencies from npm. It has no dependencies of its own and needs Tailwind CSS v4.",
     tabs: [
-      { label: "npm", prompt: "$", lines: install("npm install") },
+      { label: "npm", prompt: "$", lines: install("npm install --save") },
       { label: "yarn", prompt: "$", lines: install("yarn add") },
       { label: "pnpm", prompt: "$", lines: install("pnpm add") },
     ],
@@ -35,22 +35,13 @@ const steps: Step[] = [
   {
     title: "Register the plugin",
     description:
-      "On Tailwind v4, load it from your CSS with @plugin. On v3, add it to the plugins array in tailwind.config.js.",
+      "Load it from your CSS with @plugin, right after importing Tailwind. There's no tailwind.config.js to edit.",
     tabs: [
       {
-        label: "v4 · app.css",
+        label: "app.css",
         lines: [
           [["@import ", tone.keyword], ['"tailwindcss"', tone.string], [";"]],
           [["@plugin ", tone.keyword], ['"tailwind-hamburgers"', tone.string], [";"]],
-        ],
-      },
-      {
-        label: "v3 · tailwind.config.js",
-        shortLabel: "v3 · config.js",
-        lines: [
-          [["module", tone.keyword], ["."], ["exports", tone.keyword], [" = {"]],
-          [["  plugins", tone.attr], [": [require("], ['"tailwind-hamburgers"', tone.string], [")],"]],
-          [["};"]],
         ],
       },
     ],
@@ -58,7 +49,7 @@ const steps: Step[] = [
   {
     title: "Add the markup and toggle it",
     description:
-      "Put tham on the wrapper, choose an effect with tham-e-* and a size from tham-w-4 to tham-w-12, and color the bars with any bg-* class on tham-inner. Then toggle tham-active on click to animate it open and closed.",
+      "Put tham on the wrapper, choose an effect with tham-e-* and a size from tham-w-4 to tham-w-12 (or any value, like tham-w-[42px]), and color the bars with any bg-* class on tham-inner. Then toggle tham-active on click to animate it open and closed.",
     tabs: [
       {
         label: "index.html",
@@ -147,15 +138,9 @@ export const GettingStarted = () => (
     className="scroll-mt-8 bg-page px-6 py-16 lg:py-24"
   >
     <div className="mx-auto flex max-w-[1240px] flex-col gap-6 lg:gap-12">
-      <div className="flex flex-col gap-3">
-        <h2 className="font-display text-[28px] font-medium text-white lg:text-[35px]">
-          Getting started
-        </h2>
-        <p className="text-base text-soft lg:text-lg">
-          Three steps from install to an animated menu. Works with Tailwind CSS
-          v3 and v4.
-        </p>
-      </div>
+      <h2 className="font-display text-[28px] font-medium text-white lg:text-[35px]">
+        Getting started
+      </h2>
 
       <ol className="flex flex-col">
         {steps.map((step, i) => (

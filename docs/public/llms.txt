@@ -1,0 +1,73 @@
+# Tailwind Hamburgers
+
+> Lightweight, zero-dependency, animated hamburger menus built on top of Tailwind CSS. npm package: `tailwind-hamburgers` (version 2). MIT license.
+
+Version 2 requires Tailwind CSS v4 and is registered from CSS with `@plugin`. Version 1 (`tailwind-hamburgers@1`) is for Tailwind CSS v3 and was added to `plugins` in `tailwind.config.js`; do not mix the two.
+
+## Install
+
+```bash
+npm install tailwind-hamburgers
+```
+
+```css
+/* app.css */
+@import "tailwindcss";
+@plugin "tailwind-hamburgers";
+```
+
+## Markup
+
+```html
+<button class="tham tham-e-squeeze tham-w-6" aria-label="Menu">
+  <span class="tham-box">
+    <span class="tham-inner bg-sky-300"></span>
+  </span>
+</button>
+```
+
+```js
+const button = document.querySelector(".tham");
+button.addEventListener("click", () => button.classList.toggle("tham-active"));
+```
+
+- `tham`: the button or wrapper. Effect, size and speed classes go here.
+- `tham-box`: inner box that holds the bars.
+- `tham-inner`: the bars. Color them with any `bg-*` utility (default `#000`).
+- `tham-active`: toggle on the `tham` element to animate open and closed.
+
+Tailwind only generates classes it finds in source files. Write class names out in full, or on Tailwind v4.1+ list dynamic ones with `@source inline("tham-e-squeeze tham-w-6")`.
+
+## Effects (`tham-e-*`, on `tham`)
+
+- `tham-e-squeeze`: the middle bar shrinks away and the outer bars spring into an X
+- `tham-e-slider`: the middle bar slides out to the right and the outer bars cross
+- `tham-e-spin`: the bars form an X during a half turn
+- `tham-e-arrow`: the bars fold into an arrow pointing left
+- `tham-e-arrow-alt`: the bars fold into an arrow pointing right
+- `tham-e-cross`: the outer bars spring into a plus that turns into an X
+- `tham-e-stagger`: bars of decreasing width even out and form an X
+- `tham-e-scissors`: the outer bars close like scissor blades
+- `tham-e-turn`: a quarter turn into vertical bars, then they collapse into an X
+
+These are the only effects. `tham-e-arrow-turn` was removed in 2.0.0.
+
+## Size (`tham-w-*`, on `tham`)
+
+- Named: `tham-w-4` (16px) to `tham-w-12` (48px), 4px per step. Height is width × 5/8; bar thickness and gap are width / 8.
+- Arbitrary: `tham-w-[13]` (Tailwind spacing units, 52px), `tham-w-[42px]`, `tham-w-[2.5rem]`, `tham-w-[var(--menu-size)]`.
+- Or set the `--tham-w` custom property on `tham` or any ancestor.
+- Responsive variants work: `tham-w-6 md:tham-w-10`.
+
+## Speed (`tham-speed-*`, on `tham`)
+
+- `tham-speed-50`, `tham-speed-75`, `tham-speed-100` (default), `tham-speed-125`, `tham-speed-150`, `tham-speed-200`, or any multiplier like `tham-speed-[1.7]`.
+- Or set `--tham-speed` (for example `:root { --tham-speed: 1.5; }`).
+
+## Links
+
+- [Live demo and customizer](https://www.patrykgulas.com/hamburgers)
+- [README](https://github.com/patrykgulas/tailwind-hamburgers/blob/master/README.md)
+- [Changelog](https://github.com/patrykgulas/tailwind-hamburgers/blob/master/package/CHANGELOG.md)
+- [npm](https://www.npmjs.com/package/tailwind-hamburgers)
+- [Source](https://github.com/patrykgulas/tailwind-hamburgers/tree/master/package)

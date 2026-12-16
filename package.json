@@ -11,6 +11,8 @@
   },
   "scripts": {
     "dev": "turbo run dev",
+    "test": "npm test -w package",
+    "test:update": "npm run test:update -w package",
     "add-package": "changeset add",
     "publish-package": "changeset publish"
   },

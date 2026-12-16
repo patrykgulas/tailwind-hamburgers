@@ -9,28 +9,22 @@
     "lint": "eslint ."
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.18",
-    "@tailwindcss/typography": "^0.5.2",
-    "@types/node": "^17.0.29",
-    "@types/react": "19.2.7",
-    "classnames": "^2.3.1",
-    "eslint": "^9",
-    "eslint-config-next": "16.0.10",
-    "flowbite": "^1.4.4",
-    "next": "16.0.10",
-    "postcss": "^8.4.12",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-syntax-highlighter": "^16.1.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "classnames": "^2.5.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.2",
+    "next": "16.5.2",
+    "postcss": "^8.5.35",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwind-hamburgers": "*",
-    "tailwindcss": "^4.1.18",
-    "turbo": "^2.6.3",
-    "typescript": "^5.9.3"
+    "tailwindcss": "^4.3.5",
+    "turbo": "^2.11.16",
+    "typescript": "~6.0.3"
   },
   "dependencies": {
-    "@next/font": "^13.2.4",
-    "@vercel/analytics": "^1.6.1",
-    "lodash.throttle": "^4.1.1",
-    "tailwind-merge": "^1.10.0"
+    "@vercel/analytics": "^2.0.1"
   }
 }

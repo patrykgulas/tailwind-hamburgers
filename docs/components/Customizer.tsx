@@ -76,9 +76,9 @@ export const Customizer = () => {
   const fill = ((size - MIN_SIZE) / (MAX_SIZE - MIN_SIZE)) * 100;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_24px_60px_rgb(0_0_0/0.33)]">
-      <div className="flex flex-col sm:flex-row">
-        <div className="flex h-[150px] items-center justify-center border-b border-line bg-panel-inset bg-[radial-gradient(closest-side,rgb(125_211_252/0.13),transparent)] sm:h-auto sm:w-[210px] sm:shrink-0 sm:border-r sm:border-b-0">
+    <div className="@container overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_24px_60px_rgb(0_0_0/0.33)]">
+      <div className="flex flex-col @min-[32rem]:flex-row">
+        <div className="flex h-[150px] items-center justify-center border-b border-line bg-panel-inset bg-[radial-gradient(closest-side,rgb(125_211_252/0.13),transparent)] @min-[32rem]:h-auto @min-[32rem]:w-[210px] @min-[32rem]:shrink-0 @min-[32rem]:border-r @min-[32rem]:border-b-0">
           <button
             type="button"
             aria-label={active ? "Close menu preview" : "Open menu preview"}
@@ -114,7 +114,7 @@ export const Customizer = () => {
                       setActive(false);
                     }}
                     className={classNames(
-                      "rounded-lg border px-2 py-[7px] text-[13px] font-medium transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-300/50",
+                      "rounded-lg border px-2 py-[7px] text-[13px] font-medium whitespace-nowrap transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-300/50",
                       selected
                         ? "border-sky-300 bg-sky-300/10 text-white"
                         : "border-line bg-panel-inset text-soft hover:text-white"
@@ -127,13 +127,13 @@ export const Customizer = () => {
             </div>
           </div>
 
-          <div className="hidden flex-col gap-2 sm:flex">
+          <div className="hidden flex-col gap-2 @min-[32rem]:flex">
             <ColorPicker value={color} onChange={setColor} />
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-2.5 border-t border-line px-[18px] pt-3.5 pb-[18px] max-sm:border-t-0 max-sm:pt-0">
+      <div className="flex flex-col gap-2.5 border-t border-line px-[18px] pt-3.5 pb-[18px] @max-[32rem]:border-t-0 @max-[32rem]:pt-0">
         <label htmlFor="tham-size">
           <Label>Size</Label>
         </label>
@@ -149,7 +149,7 @@ export const Customizer = () => {
           className="size-range"
           style={{ "--fill": `${fill}%` } as React.CSSProperties}
         />
-        <div className="mt-2 flex flex-col gap-2 sm:hidden">
+        <div className="mt-2 flex flex-col gap-2 @min-[32rem]:hidden">
           <ColorPicker value={color} onChange={setColor} />
         </div>
       </div>
@@ -172,12 +172,12 @@ export const Customizer = () => {
         </div>
         <CodeLines
           lines={wide}
-          className="hidden px-[18px] pt-3 pb-3.5 text-[13px] leading-[1.2] sm:block"
+          className="hidden px-[18px] pt-3 pb-3.5 text-[13px] leading-[1.2] @min-[32rem]:block"
           gutterClassName="gap-x-3.5 gap-y-[5px]"
         />
         <CodeLines
           lines={compact}
-          className="px-[18px] pt-3 pb-3.5 text-[13px] leading-[1.2] sm:hidden"
+          className="px-[18px] pt-3 pb-3.5 text-[13px] leading-[1.2] @min-[32rem]:hidden"
           gutterClassName="gap-x-3.5 gap-y-[5px]"
         />
       </div>

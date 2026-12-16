@@ -1,16 +1,17 @@
 import { GithubLogo } from "./GithubLogo";
 import { ArrowUpRightIcon } from "./icons";
 import { NPMLogo } from "./NPMLogo";
+import { NPM_URL, REPO_URL } from "../lib/site";
 
 const links = [
   {
     label: "GitHub",
-    href: "https://github.com/patrykgulas/tailwind-hamburgers",
+    href: REPO_URL,
     logo: <GithubLogo className="size-[18px]" />,
   },
   {
     label: "npm",
-    href: "https://www.npmjs.com/package/tailwind-hamburgers",
+    href: NPM_URL,
     logo: <NPMLogo className="h-3 w-[30px]" />,
   },
 ];

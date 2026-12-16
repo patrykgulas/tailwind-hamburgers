@@ -1,10 +1,12 @@
 # Tailwind Hamburgers
 
-Zero-dependency, animated hamburger menus for Tailwind CSS v4.
+[![npm](https://img.shields.io/npm/v/tailwind-hamburgers)](https://www.npmjs.com/package/tailwind-hamburgers) [![license](https://img.shields.io/npm/l/tailwind-hamburgers)](LICENSE)
+
+Animated, zero-dependency hamburger menu icons for Tailwind CSS v4: nine effects, any size, adjustable speed.
 
 ## Demo
 
-You can check out the demo [here](https://patrykgulas.com/hamburgers).
+Try every effect, size and color in the live customizer at [www.patrykgulas.com/hamburgers](https://www.patrykgulas.com/hamburgers).
 
 ## Requirements
 
@@ -126,6 +128,13 @@ You can set a color of hamburger menu by adding class to element with `tham-inne
 
 [See full documentation about background colors](https://tailwindcss.com/docs/background-color)
 
+## Notes for AI assistants
+
+- This is version 2, a **Tailwind CSS v4** plugin. Register it in CSS with `@plugin "tailwind-hamburgers";`. Do not add it to `plugins` in `tailwind.config.js`; that was version 1 (Tailwind CSS v3).
+- Markup is always `.tham` > `.tham-box` > `.tham-inner`. The effect (`tham-e-*`), size (`tham-w-*`) and speed (`tham-speed-*`) classes go on `.tham`; the color (`bg-*`) goes on `.tham-inner`. Toggle `tham-active` on `.tham`.
+- Valid effects: squeeze, slider, spin, arrow, arrow-alt, cross, stagger, scissors, turn. There is no `arrow-turn` (removed in 2.0.0) and no other effect.
+- A machine-readable summary lives at [patrykgulas.com/hamburgers/llms.txt](https://www.patrykgulas.com/hamburgers/llms.txt).
+
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
+[MIT](LICENSE)

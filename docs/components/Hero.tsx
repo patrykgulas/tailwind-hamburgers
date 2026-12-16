@@ -2,8 +2,7 @@ import { Customizer } from "./Customizer";
 import { GithubLogo } from "./GithubLogo";
 import { ArrowRightIcon } from "./icons";
 import { NPMLogo } from "./NPMLogo";
-
-const REPO_URL = "https://github.com/patrykgulas/tailwind-hamburgers";
+import { REPO_URL } from "../lib/site";
 
 export const Hero = () => (
   <header className="bg-page bg-[radial-gradient(ellipse_55%_80%_at_78%_52%,#203862,transparent)] px-6 pt-12 pb-14 lg:py-16">
@@ -17,8 +16,8 @@ export const Hero = () => (
           <span className="text-sky-300">menus.</span>
         </h1>
         <p className="mt-5 max-w-[560px] text-lg leading-[1.46] tracking-[-0.3px] text-soft sm:text-[22px]">
-          Lightweight, zero-dependency, animated hamburger menus built on top
-          of Tailwind CSS.
+          Animated, zero-dependency hamburger menu icons for Tailwind CSS v4.
+          Nine effects, any size, adjustable speed.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3 lg:mt-10">

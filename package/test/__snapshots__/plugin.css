@@ -1,253 +1,197 @@
-.tham-e-arrow-alt {
-  &.tham {
-    .tham-inner {
-      &::before {
-        left: auto;
-        right: 0;
-        transform-origin: calc(100% - calc(var(--tham-h-bar) / 2)) center;
-        transition: top calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), width calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), border-radius calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), transform calc(var(--tham-t)*.16) ease-in;
-      }
-      &::after {
-        left: auto;
-        right: 0;
-        transform-origin: calc(100% - calc(var(--tham-h-bar) / 2)) center;
-        transition: bottom calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), width calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), border-radius calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), transform calc(var(--tham-t)*.16) ease-in;
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        &::before {
-          top: 0;
-          width: calc(var(--tham-w) * 0.55);
-          border-top-right-radius: 0;
-          border-bottom-right-radius: 0;
-          transform: rotate(45deg);
-          transition: top calc(var(--tham-t)*.14) ease, width calc(var(--tham-t)*.14) ease, border-radius calc(var(--tham-t)*.14) ease, transform calc(var(--tham-t)*.2) cubic-bezier(0.25, 1, 0.5, 1) calc(var(--tham-t)*.14);
-        }
-        &::after {
-          bottom: 0;
-          width: calc(var(--tham-w) * 0.55);
-          border-top-right-radius: 0;
-          border-bottom-right-radius: 0;
-          transform: rotate(-45deg);
-          transition: bottom calc(var(--tham-t)*.14) ease, width calc(var(--tham-t)*.14) ease, border-radius calc(var(--tham-t)*.14) ease, transform calc(var(--tham-t)*.2) cubic-bezier(0.25, 1, 0.5, 1) calc(var(--tham-t)*.14);
-        }
-      }
-    }
+.tham-e-arrow-alt.tham .tham-inner::before {
+  left: auto;
+  right: 0;
+  transform-origin: calc(100% - calc(var(--tham-h-bar) / 2)) center;
+  transition: top calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), width calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), border-radius calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), transform calc(var(--tham-t)*.16) ease-in;
+}
+.tham-e-arrow-alt.tham .tham-inner::after {
+  left: auto;
+  right: 0;
+  transform-origin: calc(100% - calc(var(--tham-h-bar) / 2)) center;
+  transition: bottom calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), width calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), border-radius calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), transform calc(var(--tham-t)*.16) ease-in;
+}
+.tham-e-arrow-alt.tham.tham-active .tham-inner::before {
+  top: 0;
+  width: calc(var(--tham-w) * 0.55);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  transform: rotate(45deg);
+  transition: top calc(var(--tham-t)*.14) ease, width calc(var(--tham-t)*.14) ease, border-radius calc(var(--tham-t)*.14) ease, transform calc(var(--tham-t)*.2) cubic-bezier(0.25, 1, 0.5, 1) calc(var(--tham-t)*.14);
+}
+.tham-e-arrow-alt.tham.tham-active .tham-inner::after {
+  bottom: 0;
+  width: calc(var(--tham-w) * 0.55);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  transform: rotate(-45deg);
+  transition: bottom calc(var(--tham-t)*.14) ease, width calc(var(--tham-t)*.14) ease, border-radius calc(var(--tham-t)*.14) ease, transform calc(var(--tham-t)*.2) cubic-bezier(0.25, 1, 0.5, 1) calc(var(--tham-t)*.14);
+}
+.tham-e-arrow.tham .tham-inner::before {
+  transform-origin: calc(var(--tham-h-bar) / 2) center;
+  transition: top calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), width calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), border-radius calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), transform calc(var(--tham-t)*.16) ease-in;
+}
+.tham-e-arrow.tham .tham-inner::after {
+  transform-origin: calc(var(--tham-h-bar) / 2) center;
+  transition: bottom calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), width calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), border-radius calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), transform calc(var(--tham-t)*.16) ease-in;
+}
+.tham-e-arrow.tham.tham-active .tham-inner::before {
+  top: 0;
+  width: calc(var(--tham-w) * 0.55);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  transform: rotate(-45deg);
+  transition: top calc(var(--tham-t)*.14) ease, width calc(var(--tham-t)*.14) ease, border-radius calc(var(--tham-t)*.14) ease, transform calc(var(--tham-t)*.2) cubic-bezier(0.25, 1, 0.5, 1) calc(var(--tham-t)*.14);
+}
+.tham-e-arrow.tham.tham-active .tham-inner::after {
+  bottom: 0;
+  width: calc(var(--tham-w) * 0.55);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  transform: rotate(45deg);
+  transition: bottom calc(var(--tham-t)*.14) ease, width calc(var(--tham-t)*.14) ease, border-radius calc(var(--tham-t)*.14) ease, transform calc(var(--tham-t)*.2) cubic-bezier(0.25, 1, 0.5, 1) calc(var(--tham-t)*.14);
+}
+.tham-e-stagger.tham .tham-inner {
+  width: calc(var(--tham-w) * 0.7);
+  transition: width calc(var(--tham-t)*.2) ease, padding calc(var(--tham-t)*.18) calc(var(--tham-t)*.15) ease;
+  &::before {
+    transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.15) ease, transform calc(var(--tham-t)*.2) ease;
+  }
+  &::after {
+    width: calc(var(--tham-w) * 0.45);
+    transition: width calc(var(--tham-t)*.2) ease, bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.15) ease, transform calc(var(--tham-t)*.2) ease;
   }
 }
-.tham-e-arrow {
-  &.tham {
-    .tham-inner {
-      &::before {
-        transform-origin: calc(var(--tham-h-bar) / 2) center;
-        transition: top calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), width calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), border-radius calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), transform calc(var(--tham-t)*.16) ease-in;
-      }
-      &::after {
-        transform-origin: calc(var(--tham-h-bar) / 2) center;
-        transition: bottom calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), width calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), border-radius calc(var(--tham-t)*.14) ease calc(var(--tham-t)*.16), transform calc(var(--tham-t)*.16) ease-in;
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        &::before {
-          top: 0;
-          width: calc(var(--tham-w) * 0.55);
-          border-top-left-radius: 0;
-          border-bottom-left-radius: 0;
-          transform: rotate(-45deg);
-          transition: top calc(var(--tham-t)*.14) ease, width calc(var(--tham-t)*.14) ease, border-radius calc(var(--tham-t)*.14) ease, transform calc(var(--tham-t)*.2) cubic-bezier(0.25, 1, 0.5, 1) calc(var(--tham-t)*.14);
-        }
-        &::after {
-          bottom: 0;
-          width: calc(var(--tham-w) * 0.55);
-          border-top-left-radius: 0;
-          border-bottom-left-radius: 0;
-          transform: rotate(45deg);
-          transition: bottom calc(var(--tham-t)*.14) ease, width calc(var(--tham-t)*.14) ease, border-radius calc(var(--tham-t)*.14) ease, transform calc(var(--tham-t)*.2) cubic-bezier(0.25, 1, 0.5, 1) calc(var(--tham-t)*.14);
-        }
-      }
-    }
+.tham-e-stagger.tham.tham-active .tham-inner {
+  width: var(--tham-w);
+  padding: 0 50%;
+  transition: width calc(var(--tham-t)*.2) ease, padding calc(var(--tham-t)*.18) calc(var(--tham-t)*.1) ease;
+  &::before {
+    top: 0;
+    transform: rotate(45deg);
+    transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.1) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.2) ease-out;
+  }
+  &::after {
+    width: var(--tham-w);
+    bottom: 0;
+    transform: rotate(-45deg);
+    transition: width calc(var(--tham-t)*.2) ease, bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.1) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.2) ease-out;
   }
 }
-.tham-e-stagger {
-  &.tham {
-    .tham-inner {
-      width: calc(var(--tham-w) * 0.7);
-      transition: width calc(var(--tham-t)*.2) ease, padding calc(var(--tham-t)*.18) calc(var(--tham-t)*.15) ease;
-      &::before {
-        transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.15) ease, transform calc(var(--tham-t)*.2) ease;
-      }
-      &::after {
-        width: calc(var(--tham-w) * 0.45);
-        transition: width calc(var(--tham-t)*.2) ease, bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.15) ease, transform calc(var(--tham-t)*.2) ease;
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        width: var(--tham-w);
-        padding: 0 50%;
-        transition: width calc(var(--tham-t)*.2) ease, padding calc(var(--tham-t)*.18) calc(var(--tham-t)*.1) ease;
-        &::before {
-          top: 0;
-          transform: rotate(45deg);
-          transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.1) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.2) ease-out;
-        }
-        &::after {
-          width: var(--tham-w);
-          bottom: 0;
-          transform: rotate(-45deg);
-          transition: width calc(var(--tham-t)*.2) ease, bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.1) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.2) ease-out;
-        }
-      }
-    }
+.tham-e-spin.tham .tham-inner {
+  transition: transform calc(var(--tham-t)*.35) cubic-bezier(0.65, 0, 0.35, 1), padding calc(var(--tham-t)*.15) calc(var(--tham-t)*.3) ease;
+  &::before {
+    transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.3) ease, transform calc(var(--tham-t)*.2) calc(var(--tham-t)*.1) ease;
+  }
+  &::after {
+    transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.3) ease, transform calc(var(--tham-t)*.2) calc(var(--tham-t)*.1) ease;
   }
 }
-.tham-e-spin {
-  &.tham {
-    .tham-inner {
-      transition: transform calc(var(--tham-t)*.35) cubic-bezier(0.65, 0, 0.35, 1), padding calc(var(--tham-t)*.15) calc(var(--tham-t)*.3) ease;
-      &::before {
-        transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.3) ease, transform calc(var(--tham-t)*.2) calc(var(--tham-t)*.1) ease;
-      }
-      &::after {
-        transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.3) ease, transform calc(var(--tham-t)*.2) calc(var(--tham-t)*.1) ease;
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        padding: 0 50%;
-        transform: rotate(180deg);
-        transition: transform calc(var(--tham-t)*.4) calc(var(--tham-t)*.1) cubic-bezier(0.65, 0, 0.35, 1), padding calc(var(--tham-t)*.15) ease;
-        &::before {
-          top: 0;
-          transform: rotate(45deg);
-          transition: top calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.12) ease;
-        }
-        &::after {
-          bottom: 0;
-          transform: rotate(-45deg);
-          transition: bottom calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.12) ease;
-        }
-      }
-    }
+.tham-e-spin.tham.tham-active .tham-inner {
+  padding: 0 50%;
+  transform: rotate(180deg);
+  transition: transform calc(var(--tham-t)*.4) calc(var(--tham-t)*.1) cubic-bezier(0.65, 0, 0.35, 1), padding calc(var(--tham-t)*.15) ease;
+  &::before {
+    top: 0;
+    transform: rotate(45deg);
+    transition: top calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.12) ease;
+  }
+  &::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+    transition: bottom calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.12) ease;
   }
 }
-.tham-e-turn {
-  &.tham {
-    .tham-inner {
-      transition: transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.2) cubic-bezier(0.65, 0, 0.35, 1), padding calc(var(--tham-t)*.12) calc(var(--tham-t)*.1) ease;
-      &::before {
-        transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.05) ease, transform calc(var(--tham-t)*.15) ease;
-      }
-      &::after {
-        transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.05) ease, transform calc(var(--tham-t)*.15) ease;
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        transform: rotate(90deg);
-        padding: 0 50%;
-        transition: transform calc(var(--tham-t)*.25) cubic-bezier(0.65, 0, 0.35, 1), padding calc(var(--tham-t)*.12) calc(var(--tham-t)*.22) ease;
-        &::before {
-          top: 0;
-          transform: rotate(45deg);
-          transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.25) ease, transform calc(var(--tham-t)*.18) calc(var(--tham-t)*.32) ease-out;
-        }
-        &::after {
-          bottom: 0;
-          transform: rotate(-45deg);
-          transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.25) ease, transform calc(var(--tham-t)*.18) calc(var(--tham-t)*.32) ease-out;
-        }
-      }
-    }
+.tham-e-turn.tham .tham-inner {
+  transition: transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.2) cubic-bezier(0.65, 0, 0.35, 1), padding calc(var(--tham-t)*.12) calc(var(--tham-t)*.1) ease;
+  &::before {
+    transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.05) ease, transform calc(var(--tham-t)*.15) ease;
+  }
+  &::after {
+    transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.05) ease, transform calc(var(--tham-t)*.15) ease;
   }
 }
-.tham-e-squeeze {
-  &.tham {
-    .tham-inner {
-      transition: padding calc(var(--tham-t)*.18) calc(var(--tham-t)*.1) ease;
-      &::before {
-        transition: top calc(var(--tham-t)*.15) calc(var(--tham-t)*.2) ease, transform calc(var(--tham-t)*.3) cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-      &::after {
-        transition: bottom calc(var(--tham-t)*.15) calc(var(--tham-t)*.2) ease, transform calc(var(--tham-t)*.3) cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        padding: 0 50%;
-        transition: padding calc(var(--tham-t)*.18) ease;
-        &::before {
-          top: 0;
-          transform: rotate(45deg);
-          transition: top calc(var(--tham-t)*.15) ease, transform calc(var(--tham-t)*.35) calc(var(--tham-t)*.12) cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        &::after {
-          bottom: 0;
-          transform: rotate(-45deg);
-          transition: bottom calc(var(--tham-t)*.15) ease, transform calc(var(--tham-t)*.35) calc(var(--tham-t)*.12) cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-      }
-    }
+.tham-e-turn.tham.tham-active .tham-inner {
+  transform: rotate(90deg);
+  padding: 0 50%;
+  transition: transform calc(var(--tham-t)*.25) cubic-bezier(0.65, 0, 0.35, 1), padding calc(var(--tham-t)*.12) calc(var(--tham-t)*.22) ease;
+  &::before {
+    top: 0;
+    transform: rotate(45deg);
+    transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.25) ease, transform calc(var(--tham-t)*.18) calc(var(--tham-t)*.32) ease-out;
+  }
+  &::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+    transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.25) ease, transform calc(var(--tham-t)*.18) calc(var(--tham-t)*.32) ease-out;
   }
 }
-.tham-e-slider {
-  &.tham {
-    .tham-inner {
-      transition: padding calc(var(--tham-t)*.2) calc(var(--tham-t)*.15) ease;
-      &::before {
-        transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.18) ease;
-      }
-      &::after {
-        transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.18) ease;
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        padding-left: 100%;
-        transition: padding calc(var(--tham-t)*.2) ease;
-        &::before {
-          top: 0;
-          transform: rotate(45deg);
-          transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.08) ease, transform calc(var(--tham-t)*.2) calc(var(--tham-t)*.2) ease-out;
-        }
-        &::after {
-          bottom: 0;
-          transform: rotate(-45deg);
-          transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.08) ease, transform calc(var(--tham-t)*.2) calc(var(--tham-t)*.2) ease-out;
-        }
-      }
-    }
+.tham-e-squeeze.tham .tham-inner {
+  transition: padding calc(var(--tham-t)*.18) calc(var(--tham-t)*.1) ease;
+  &::before {
+    transition: top calc(var(--tham-t)*.15) calc(var(--tham-t)*.2) ease, transform calc(var(--tham-t)*.3) cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  &::after {
+    transition: bottom calc(var(--tham-t)*.15) calc(var(--tham-t)*.2) ease, transform calc(var(--tham-t)*.3) cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
-.tham-e-cross {
-  &.tham {
-    .tham-inner {
-      transition: transform calc(var(--tham-t)*.2) cubic-bezier(0.65, 0, 0.35, 1);
-      &::before {
-        transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.35) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.12) ease;
-      }
-      &::after {
-        transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.35) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.12) ease;
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        transform: rotate(45deg);
-        transition: transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.38) cubic-bezier(0.65, 0, 0.35, 1);
-        &::before {
-          top: 0;
-          transform: rotate(90deg);
-          transition: top calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.3) calc(var(--tham-t)*.1) cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        &::after {
-          bottom: 0;
-          transform: rotate(-90deg);
-          transition: bottom calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.3) calc(var(--tham-t)*.1) cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-      }
-    }
+.tham-e-squeeze.tham.tham-active .tham-inner {
+  padding: 0 50%;
+  transition: padding calc(var(--tham-t)*.18) ease;
+  &::before {
+    top: 0;
+    transform: rotate(45deg);
+    transition: top calc(var(--tham-t)*.15) ease, transform calc(var(--tham-t)*.35) calc(var(--tham-t)*.12) cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  &::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+    transition: bottom calc(var(--tham-t)*.15) ease, transform calc(var(--tham-t)*.35) calc(var(--tham-t)*.12) cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+.tham-e-slider.tham .tham-inner {
+  transition: padding calc(var(--tham-t)*.2) calc(var(--tham-t)*.15) ease;
+  &::before {
+    transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.18) ease;
+  }
+  &::after {
+    transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.18) ease;
+  }
+}
+.tham-e-slider.tham.tham-active .tham-inner {
+  padding-left: 100%;
+  transition: padding calc(var(--tham-t)*.2) ease;
+  &::before {
+    top: 0;
+    transform: rotate(45deg);
+    transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.08) ease, transform calc(var(--tham-t)*.2) calc(var(--tham-t)*.2) ease-out;
+  }
+  &::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+    transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.08) ease, transform calc(var(--tham-t)*.2) calc(var(--tham-t)*.2) ease-out;
+  }
+}
+.tham-e-cross.tham .tham-inner {
+  transition: transform calc(var(--tham-t)*.2) cubic-bezier(0.65, 0, 0.35, 1);
+  &::before {
+    transition: top calc(var(--tham-t)*.12) calc(var(--tham-t)*.35) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.12) ease;
+  }
+  &::after {
+    transition: bottom calc(var(--tham-t)*.12) calc(var(--tham-t)*.35) ease, transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.12) ease;
+  }
+}
+.tham-e-cross.tham.tham-active .tham-inner {
+  transform: rotate(45deg);
+  transition: transform calc(var(--tham-t)*.25) calc(var(--tham-t)*.38) cubic-bezier(0.65, 0, 0.35, 1);
+  &::before {
+    top: 0;
+    transform: rotate(90deg);
+    transition: top calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.3) calc(var(--tham-t)*.1) cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  &::after {
+    bottom: 0;
+    transform: rotate(-90deg);
+    transition: bottom calc(var(--tham-t)*.12) ease, transform calc(var(--tham-t)*.3) calc(var(--tham-t)*.1) cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
 .tham {
@@ -265,35 +209,29 @@
     opacity: 0.7;
   }
 }
-.tham-e-scissors {
-  &.tham {
-    .tham-inner {
-      transition: padding calc(var(--tham-t)*.2) calc(var(--tham-t)*.15) ease;
-      &::before {
-        transform-origin: left center;
-        transform: translate(0, 0) rotate(0deg);
-        transition: transform calc(var(--tham-t)*.3) cubic-bezier(0.65, 0, 0.35, 1);
-      }
-      &::after {
-        transform-origin: left center;
-        transform: translate(0, 0) rotate(0deg);
-        transition: transform calc(var(--tham-t)*.3) cubic-bezier(0.65, 0, 0.35, 1);
-      }
-    }
-    &.tham-active {
-      .tham-inner {
-        padding-left: 100%;
-        transition: padding calc(var(--tham-t)*.2) ease;
-        &::before {
-          transform: translate(calc(var(--tham-w) * 0.1464), calc((var(--tham-spacing) + var(--tham-h-bar)) - var(--tham-w) * 0.3536)) rotate(45deg);
-          transition: transform calc(var(--tham-t)*.35) calc(var(--tham-t)*.05) cubic-bezier(0.65, 0, 0.35, 1);
-        }
-        &::after {
-          transform: translate(calc(var(--tham-w) * 0.1464), calc(var(--tham-w) * 0.3536 - (var(--tham-spacing) + var(--tham-h-bar)))) rotate(-45deg);
-          transition: transform calc(var(--tham-t)*.35) calc(var(--tham-t)*.05) cubic-bezier(0.65, 0, 0.35, 1);
-        }
-      }
-    }
+.tham-e-scissors.tham .tham-inner {
+  transition: padding calc(var(--tham-t)*.2) calc(var(--tham-t)*.15) ease;
+  &::before {
+    transform-origin: left center;
+    transform: translate(0, 0) rotate(0deg);
+    transition: transform calc(var(--tham-t)*.3) cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  &::after {
+    transform-origin: left center;
+    transform: translate(0, 0) rotate(0deg);
+    transition: transform calc(var(--tham-t)*.3) cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.tham-e-scissors.tham.tham-active .tham-inner {
+  padding-left: 100%;
+  transition: padding calc(var(--tham-t)*.2) ease;
+  &::before {
+    transform: translate(calc(var(--tham-w) * 0.1464), calc((var(--tham-spacing) + var(--tham-h-bar)) - var(--tham-w) * 0.3536)) rotate(45deg);
+    transition: transform calc(var(--tham-t)*.35) calc(var(--tham-t)*.05) cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  &::after {
+    transform: translate(calc(var(--tham-w) * 0.1464), calc(var(--tham-w) * 0.3536 - (var(--tham-spacing) + var(--tham-h-bar)))) rotate(-45deg);
+    transition: transform calc(var(--tham-t)*.35) calc(var(--tham-t)*.05) cubic-bezier(0.65, 0, 0.35, 1);
   }
 }
 .tham-speed-50 {

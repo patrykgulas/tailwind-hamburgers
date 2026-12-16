@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 
-@plugin '@tailwindcss/typography';
 @plugin 'tailwind-hamburgers';
 
 /* next/font sets --font-lexend on <main>, not :root, so inline the stack into

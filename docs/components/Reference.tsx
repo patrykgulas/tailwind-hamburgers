@@ -1,11 +1,7 @@
-import classNames from "classnames";
-import { useState } from "react";
-
 // Every public class, rendered as plain HTML tables so search engines and AI
 // tools that read the page (rather than run it) can find them. Keep in sync
 // with package/README.md and public/llms.txt.
 
-// Class names are written out in full so Tailwind's scanner generates them.
 const effects = [
   ["tham-e-squeeze", "The middle bar shrinks away and the outer bars spring into an X"],
   ["tham-e-slider", "The middle bar slides out to the right and the outer bars cross"],
@@ -48,35 +44,14 @@ const speeds = [
   ["--tham-speed", "Custom property, for example on :root to change every hamburger"],
 ];
 
-const EffectPreview = ({ className }: { className: string }) => {
-  const [active, setActive] = useState(false);
-  return (
-    <button
-      type="button"
-      aria-label={`Preview ${className}`}
-      aria-pressed={active}
-      onClick={() => setActive((a) => !a)}
-      className="flex size-12 shrink-0 items-center justify-center rounded-md focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-300/50"
-    >
-      <span className={classNames("tham tham-w-6", className, active && "tham-active")}>
-        <span className="tham-box">
-          <span className="tham-inner bg-sky-300" />
-        </span>
-      </span>
-    </button>
-  );
-};
-
 const Table = ({
   caption,
   head,
   rows,
-  preview,
 }: {
   caption: string;
   head: [string, string];
   rows: string[][];
-  preview?: boolean;
 }) => (
   <div className="min-w-0 overflow-x-auto rounded-xl border border-line bg-panel">
     <table className="w-full text-left text-[15px]">
@@ -85,7 +60,6 @@ const Table = ({
       </caption>
       <thead className="sr-only">
         <tr>
-          {preview && <th scope="col">Preview</th>}
           <th scope="col">{head[0]}</th>
           <th scope="col">{head[1]}</th>
         </tr>
@@ -93,26 +67,13 @@ const Table = ({
       <tbody>
         {rows.map(([name, description]) => (
           <tr key={name} className="border-t border-line first:border-t-0">
-            {preview && (
-              <td className="w-0 py-0 pl-2">
-                <EffectPreview className={name} />
-              </td>
-            )}
             <th
               scope="row"
-              className={classNames(
-                "py-3 pr-4 align-top font-mono text-[13px] font-normal whitespace-nowrap text-sky-300 sm:text-sm",
-                preview ? "pl-0 align-middle" : "pl-5"
-              )}
+              className="py-3 pr-4 pl-5 align-top font-mono text-[13px] font-normal whitespace-nowrap text-sky-300 sm:text-sm"
             >
               <code>{name}</code>
             </th>
-            <td
-              className={classNames(
-                "py-3 pr-5 text-soft",
-                preview ? "align-middle" : "align-top"
-              )}
-            >
+            <td className="py-3 pr-5 align-top text-soft">
               {description}
             </td>
           </tr>
@@ -148,10 +109,9 @@ export const Reference = () => (
         <div className="flex flex-col gap-6">
           <Table caption="Structure" head={["Class", "Role"]} rows={structure} />
           <Table
-            caption="Effects (tap to preview)"
+            caption="Effects"
             head={["Class", "Animation"]}
             rows={effects}
-            preview
           />
         </div>
         <div className="flex flex-col gap-6">

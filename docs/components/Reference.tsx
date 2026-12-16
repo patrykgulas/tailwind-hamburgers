@@ -23,7 +23,7 @@ const structure = [
 
 const sizes = [4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => [
   `tham-w-${n}`,
-  `${n * 4}px × ${(n * 4 * 5) / 8}px`,
+  `${n * 4}px`,
 ]);
 const arbitrarySizes = [
   ["tham-w-[13]", "52px (plain numbers are Tailwind spacing units)"],
@@ -44,36 +44,67 @@ const speeds = [
   ["--tham-speed", "Custom property, for example on :root to change every hamburger"],
 ];
 
-const Table = ({
-  caption,
-  head,
-  rows,
-}: {
-  caption: string;
+type Group = {
+  title: string;
+  intro: string;
   head: [string, string];
   rows: string[][];
-}) => (
-  <div className="min-w-0 overflow-x-auto rounded-xl border border-line bg-panel">
+};
+
+const groups: Group[] = [
+  {
+    title: "Structure",
+    intro: "The markup every hamburger needs.",
+    head: ["Class", "Role"],
+    rows: structure,
+  },
+  {
+    title: "Effects",
+    intro: "Pick one and put it on the tham element.",
+    head: ["Class", "Animation"],
+    rows: effects,
+  },
+  {
+    title: "Size",
+    intro: "Height is width × 5/8. Bar thickness and the gap between bars are width / 8.",
+    head: ["Class", "Width"],
+    rows: [...sizes, ...arbitrarySizes],
+  },
+  {
+    title: "Speed",
+    intro: "Every duration and delay scales together, so each step keeps its timing.",
+    head: ["Class", "Speed"],
+    rows: speeds,
+  },
+];
+
+const Table = ({ title, head, rows }: Group) => (
+  <div className="overflow-hidden rounded-xl border border-line bg-panel">
     <table className="w-full text-left text-[15px]">
-      <caption className="border-b border-line px-5 py-3 text-left font-semibold text-white">
-        {caption}
-      </caption>
-      <thead className="sr-only">
+      <caption className="sr-only">{title}</caption>
+      <thead className="hidden border-b border-line bg-panel-inset text-xs font-semibold text-muted sm:table-header-group">
         <tr>
-          <th scope="col">{head[0]}</th>
-          <th scope="col">{head[1]}</th>
+          <th scope="col" className="py-2.5 pr-4 pl-5 font-semibold sm:w-[300px]">
+            {head[0]}
+          </th>
+          <th scope="col" className="py-2.5 pr-5 font-semibold">
+            {head[1]}
+          </th>
         </tr>
       </thead>
       <tbody>
         {rows.map(([name, description]) => (
-          <tr key={name} className="border-t border-line first:border-t-0">
+          <tr
+            key={name}
+            className="block border-t border-line px-5 py-3 first:border-t-0 sm:table-row sm:p-0"
+          >
             <th
               scope="row"
-              className="py-3 pr-4 pl-5 align-top font-mono text-[13px] font-normal whitespace-nowrap text-sky-300 sm:text-sm"
+              className="block align-top font-mono text-[13px] font-normal text-sky-300 sm:table-cell sm:py-3 sm:pr-4 sm:pl-5 sm:text-sm sm:whitespace-nowrap"
             >
-              <code>{name}</code>
+              <code className="break-all sm:break-normal">{name}</code>
             </th>
-            <td className="py-3 pr-5 align-top text-soft">
+            <td className="mt-1 block align-top text-soft sm:mt-0 sm:table-cell sm:py-3 sm:pr-5">
               {description}
             </td>
           </tr>
@@ -105,24 +136,18 @@ export const Reference = () => (
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="flex flex-col gap-6">
-          <Table caption="Structure" head={["Class", "Role"]} rows={structure} />
-          <Table
-            caption="Effects"
-            head={["Class", "Animation"]}
-            rows={effects}
-          />
-        </div>
-        <div className="flex flex-col gap-6">
-          <Table caption="Sizes" head={["Class", "Width × height"]} rows={sizes} />
-          <Table
-            caption="Arbitrary sizes"
-            head={["Class", "Width"]}
-            rows={arbitrarySizes}
-          />
-          <Table caption="Speed" head={["Class", "Speed"]} rows={speeds} />
-        </div>
+      <div className="flex flex-col gap-10 lg:gap-12">
+        {groups.map((group) => (
+          <div key={group.title} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <h3 className="text-[17px] font-semibold text-white lg:text-[19px]">
+                {group.title}
+              </h3>
+              <p className="text-[15px] leading-[1.55] text-soft">{group.intro}</p>
+            </div>
+            <Table {...group} />
+          </div>
+        ))}
       </div>
     </div>
   </section>

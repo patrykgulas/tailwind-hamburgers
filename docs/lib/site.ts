@@ -5,6 +5,6 @@ export const SITE_URL = "https://www.patrykgulas.com/hamburgers";
 export const BASE_PATH = "/hamburgers";
 export const REPO_URL = "https://github.com/patrykgulas/tailwind-hamburgers";
 export const NPM_URL = "https://www.npmjs.com/package/tailwind-hamburgers";
-export const TITLE = "Tailwind Hamburgers: animated menu icons for Tailwind CSS v4";
+export const TITLE = "Tailwind Hamburgers: hamburger menus built on top of Tailwind CSS";
 export const DESCRIPTION =
-  "Animated, zero-dependency hamburger menu icons for Tailwind CSS v4: nine effects, any size, adjustable speed.";
+  "Lightweight, zero-dependency, animated hamburger menus built on top of Tailwind CSS.";

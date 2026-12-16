@@ -77,8 +77,8 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
     <text x="80" y="150" font-size="30" fill="${sky}" font-family="Consolas, Menlo, monospace">npm i tailwind-hamburgers</text>
     <text x="80" y="250" font-size="76" font-weight="600" fill="url(#title)" letter-spacing="-2">Tailwind hamburger</text>
     <text x="80" y="335" font-size="76" font-weight="600" fill="${sky}" letter-spacing="-2">menus.</text>
-    <text x="80" y="400" font-size="30" fill="#a6b6ce">Animated, zero-dependency menu icons</text>
-    <text x="80" y="440" font-size="30" fill="#a6b6ce">for Tailwind CSS v4.</text>
+    <text x="80" y="400" font-size="30" fill="#a6b6ce">Lightweight, zero-dependency, animated</text>
+    <text x="80" y="440" font-size="30" fill="#a6b6ce">hamburger menus built on top of Tailwind CSS.</text>
   </g>
   <rect x="830" y="150" width="290" height="260" rx="36" fill="#152238" stroke="#29364c"/>
   ${bars(890, 226.9, 170, "closed", sky)}

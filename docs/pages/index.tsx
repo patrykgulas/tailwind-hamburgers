@@ -49,7 +49,7 @@ function HomePage() {
         <meta property="og:image" content={`${SITE_URL}/og.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Tailwind hamburger menus: a hamburger icon and its X, arrow and stagger states" />
+        <meta property="og:image:alt" content="Tailwind Hamburgers: a hamburger icon and its X, arrow and stagger states" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />

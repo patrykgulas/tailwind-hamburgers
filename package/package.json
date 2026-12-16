@@ -1,6 +1,6 @@
 {
   "name": "tailwind-hamburgers",
-  "description": "Animated, zero-dependency hamburger menu icons for Tailwind CSS v4: nine effects, any size, adjustable speed.",
+  "description": "Lightweight, zero-dependency, animated hamburger menus built on top of Tailwind CSS.",
   "version": "2.0.0",
   "main": "index.js",
   "files": [

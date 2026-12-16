@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/tailwind-hamburgers)](https://www.npmjs.com/package/tailwind-hamburgers) [![license](https://img.shields.io/npm/l/tailwind-hamburgers)](LICENSE)
 
-Animated, zero-dependency hamburger menu icons for Tailwind CSS v4: nine effects, any size, adjustable speed.
+Lightweight, zero-dependency, animated hamburger menus built on top of Tailwind CSS.
 
 ## Demo
 

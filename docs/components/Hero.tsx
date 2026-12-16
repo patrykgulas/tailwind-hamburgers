@@ -16,8 +16,8 @@ export const Hero = () => (
           <span className="text-sky-300">menus.</span>
         </h1>
         <p className="mt-5 max-w-[560px] text-lg leading-[1.46] tracking-[-0.3px] text-soft sm:text-[22px]">
-          Animated, zero-dependency hamburger menu icons for Tailwind CSS v4.
-          Nine effects, any size, adjustable speed.
+          Lightweight, zero-dependency, animated hamburger menus built on top
+          of Tailwind CSS.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3 lg:mt-10">

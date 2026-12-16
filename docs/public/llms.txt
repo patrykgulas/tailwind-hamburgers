@@ -1,6 +1,6 @@
 # Tailwind Hamburgers
 
-> Animated, zero-dependency hamburger menu icons for Tailwind CSS v4: nine effects, any size, adjustable speed. npm package: `tailwind-hamburgers` (version 2). MIT license.
+> Lightweight, zero-dependency, animated hamburger menus built on top of Tailwind CSS. npm package: `tailwind-hamburgers` (version 2). MIT license.
 
 Version 2 requires Tailwind CSS v4 and is registered from CSS with `@plugin`. Version 1 (`tailwind-hamburgers@1`) is for Tailwind CSS v3 and was added to `plugins` in `tailwind.config.js`; do not mix the two.
 
